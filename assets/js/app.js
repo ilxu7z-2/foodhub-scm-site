@@ -100,7 +100,7 @@
       var hidden = pooling && p.cat !== activeFilter;
       var feat = (!pooling && i === 0);
       var moq = get('business.moqCans', '');
-      var imgH = feat ? 'h-72 sm:h-80' : 'h-56';
+      var imgH = feat ? 'aspect-[2/1] sm:aspect-auto sm:h-80' : 'aspect-[3/2] sm:aspect-auto sm:h-56';
       var detail = p.closeup || '';
       var detailHtml = detail
         ? '<span class="prod-detail" aria-hidden="true"><img src="' + esc(detail) + '" alt="" loading="lazy"></span>'
@@ -125,7 +125,7 @@
         + '    </div>'
         + '  </div>'
         + '  <div class="px-6 pb-6 flex items-center gap-2.5">'
-        + '    <button type="button" data-quick="' + esc(p.title) + '" class="flex-1 text-center bg-hbt-green hover:bg-hbt-greenDark text-white text-xs font-semibold py-2.5 rounded transition">Request samples →</button>'
+        + '    <button type="button" data-quick="' + esc(p.title) + '" class="flex-1 text-center bg-hbt-green hover:bg-hbt-greenDark text-white text-xs font-semibold py-3 rounded transition min-h-[44px] inline-flex items-center justify-center">Request samples →</button>'
         + '  </div>'
         + '</article>';
     }).join('');

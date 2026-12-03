@@ -50,9 +50,9 @@
        1. 顶部条 + 主导航（全站共用，可复制到其他页面）
        ============================================================ -->
   <div class="bg-hbt-navy text-white text-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-wrap items-center gap-3">
-        <span class="font-medium text-white/95" data-config="company.nameEn"></span>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span class="font-medium text-white/95 block truncate max-w-[15rem] sm:max-w-none" data-config="company.nameEn"></span>
         <span class="hidden md:inline text-white/25">|</span>
         <span class="hidden md:inline-flex items-center gap-1.5 text-hbt-greenSoft text-[11px]">
           <span class="w-2 h-2 rounded-full bg-hbt-green"></span>
@@ -66,7 +66,7 @@
   </div>
 
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-hbt-border shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
       <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="FoodHub SCM home">
         <div class="w-12 h-12 rounded-full bg-hbt-greenLight border-2 border-hbt-green flex flex-col items-center justify-center shadow-sm">
           <svg class="w-4 h-4 text-hbt-green -mb-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -74,9 +74,9 @@
           </svg>
           <span class="font-slab font-extrabold text-xs text-hbt-navy tracking-tight">SHJ</span>
         </div>
-        <div>
-          <div class="font-slab font-bold text-lg text-hbt-navy leading-tight" data-config="company.shortName"></div>
-          <div class="text-[11px] text-hbt-green font-semibold tracking-wide">POWDER DRINK OEM / ODM</div>
+        <div class="min-w-0">
+          <div class="font-slab font-bold text-base sm:text-lg text-hbt-navy leading-tight truncate" data-config="company.shortName"></div>
+          <div class="hidden sm:block text-[11px] text-hbt-green font-semibold tracking-wide">POWDER DRINK OEM / ODM</div>
         </div>
       </a>
 
@@ -89,10 +89,10 @@
       </nav>
 
       <div class="flex items-center gap-2.5 shrink-0">
-        <a data-config-href="whatsapp" href="#contact"
-           class="bg-hbt-green hover:bg-hbt-greenDark text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded inline-flex items-center gap-2 shadow-sm transition">
+        <a data-config-href="whatsapp" href="#contact" aria-label="WhatsApp Us"
+           class="bg-hbt-green hover:bg-hbt-greenDark text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 py-2.5 sm:py-3 rounded inline-flex items-center gap-1.5 sm:gap-2 shadow-sm transition whitespace-nowrap">
           <img src="assets/img/icon-whatsapp.png" alt="" aria-hidden="true" class="ico ico-on-dark">
-          <span>WhatsApp Us</span>
+          <span class="hidden sm:inline">WhatsApp Us</span>
         </a>
       </div>
     </div>
@@ -161,7 +161,7 @@
           <div class="lg:col-span-6">
             <figure class="hero-visual relative rounded-2xl overflow-hidden shadow-xl bg-slate-900">
               <img src="assets/img/hero-main.webp" alt="Finished protein powder tub, adult milk powder can and stand-up pouch staged on an export pallet in a warehouse dispatch area, ready for shipment"
-                   data-photo class="w-full h-[380px] sm:h-[460px] lg:h-[520px] object-cover">
+                   data-photo class="w-full h-auto aspect-[5/4] sm:h-[460px] lg:h-[520px] object-cover">
               <figcaption class="hero-proof">
                 <div class="hero-proof-item"><span class="hero-proof-k">MOQ</span><span class="hero-proof-v" data-config="business.moqCans" data-suffix="+"></span></div>
                 <div class="hero-proof-item"><span class="hero-proof-k">Lead time</span><span class="hero-proof-v"><span data-config="business.leadTimeDays"></span>&nbsp;days</span></div>
@@ -190,10 +190,10 @@
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6" data-filter-region>
-          <button type="button" data-filter="all" class="prod-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-hbt-green text-white shadow-sm transition">All (6)</button>
-          <button type="button" data-filter="protein" class="prod-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition">Protein</button>
-          <button type="button" data-filter="meal" class="prod-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition">Meal replacement</button>
-          <button type="button" data-filter="beverage" class="prod-tab px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition">Beverages &amp; bulk</button>
+          <button type="button" data-filter="all" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-green text-white shadow-sm transition">All (6)</button>
+          <button type="button" data-filter="protein" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition">Protein</button>
+          <button type="button" data-filter="meal" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition">Meal replacement</button>
+          <button type="button" data-filter="beverage" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition">Beverages &amp; bulk</button>
         </div>
       </div>
 
@@ -267,7 +267,7 @@
                  传达「你在中国的办事窗口」，而不是假装自己是厂主。 -->
             <button type="button" data-action="open-tour"
                     class="relative w-full rounded-2xl overflow-hidden shadow-xl border-4 border-white bg-slate-900 group block">
-              <span class="block h-80 sm:h-[400px] relative">
+              <span class="block h-auto aspect-[3/2] sm:aspect-auto sm:h-[400px] relative">
                 <img src="assets/img/office-sample-room.webp" alt="Our Guangzhou sample room — retained samples and packaging mock-ups" loading="lazy"
                      data-photo class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
               </span>
@@ -523,11 +523,11 @@
             © <span id="year"></span> <span data-config="company.nameEn"></span>. All rights reserved.
             <div class="mt-1 text-[11px] text-white/40"><span data-config="company.nameZh"></span> 保留所有权利</div>
           </div>
-          <div class="flex flex-wrap gap-5">
-            <a href="index.html" class="hover:text-white">Home</a>
-            <a href="#products" class="hover:text-white">Products</a>
-            <a href="#certifications" class="hover:text-white">Certifications</a>
-            <a href="#contact" class="hover:text-white">Contact</a>
+          <div class="flex flex-wrap gap-x-5 gap-y-1">
+            <a href="index.html" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]">Home</a>
+            <a href="#products" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]">Products</a>
+            <a href="#certifications" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]">Certifications</a>
+            <a href="#contact" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]">Contact</a>
           </div>
         </footer>
       </div>
