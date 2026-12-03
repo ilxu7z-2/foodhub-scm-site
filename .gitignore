@@ -1,0 +1,9 @@
+# 生成脚本的中间产物与日志
+prompts/*.log
+*.log
+Thumbs.db
+.DS_Store
+
+# 生成脚本依赖（图片已入库，脚本仅供重跑）
+__pycache__/
+*.pyc
