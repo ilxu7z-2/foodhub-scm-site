@@ -23,6 +23,22 @@
     return cur === undefined || cur === null || cur === '' ? (fallback !== undefined ? fallback : '') : cur;
   }
   function el(id) { return document.getElementById(id); }
+
+  /* ---------- 资源路径前缀：子目录页（/ms/）需要 ../ 前缀 ---------- */
+  var ASSET_PREFIX = (function () {
+    var all = document.getElementsByTagName('script');
+    for (var i = all.length - 1; i >= 0; i--) {
+      var raw = all[i].getAttribute('src') || '';
+      var idx = raw.indexOf('assets/js/app.js');
+      if (idx > -1) return raw.slice(0, idx);   // '' 或 '../'
+    }
+    return '';
+  })();
+  function asset(path) {
+    if (!path) return '';
+    if (/^(https?:)?\/\//.test(path)) return path;
+    return ASSET_PREFIX + path;
+  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -122,13 +138,13 @@
       var imgH = feat ? 'aspect-[2/1] sm:aspect-auto sm:h-80' : 'aspect-[3/2] sm:aspect-auto sm:h-56';
       var detail = p.closeup || '';
       var detailHtml = detail
-        ? '<span class="prod-detail" aria-hidden="true"><img src="' + esc(detail) + '" alt="" loading="lazy"></span>'
+        ? '<span class="prod-detail" aria-hidden="true"><img src="' + esc(asset(detail)) + '" alt="" loading="lazy"></span>'
         : '';
       return ''
         + '<article class="soft-card overflow-hidden flex flex-col justify-between product-card' + (feat ? ' is-featured' : '') + (hidden ? ' hidden' : '') + '" data-cat="' + esc(p.cat) + '">'
         + '  <div>'
         + '    <div class="' + imgH + ' bg-slate-100 relative overflow-hidden">'
-        + '      <img src="' + esc(p.img) + '" alt="' + esc(p.title) + '" loading="lazy" data-photo class="w-full h-full object-cover">'
+        + '      <img src="' + esc(asset(p.img)) + '" alt="' + esc(T('prod.' + p.id.replace('-', '_') + '.title', null, p.title)) + '" loading="lazy" data-photo class="w-full h-full object-cover">'
         + detailHtml
         + '    </div>'
         + '    <div class="p-6">'
@@ -230,7 +246,7 @@
       return ''
         + '<article class="soft-card overflow-hidden bg-white">'
         + '  <div class="aspect-[3/2] bg-slate-100 overflow-hidden">'
-        + '    <img src="' + esc(c.img) + '" alt="' + esc(c.title) + '" loading="lazy" class="w-full h-full object-cover">'
+        + '    <img src="' + esc(asset(c.img)) + '" alt="' + esc(c.title) + '" loading="lazy" class="w-full h-full object-cover">'
         + '  </div>'
         + '  <div class="p-6">'
         + '    <div class="text-hbt-green font-bold text-xs uppercase tracking-wider">' + esc(c.kicker) + '</div>'
@@ -374,7 +390,7 @@
     host.innerHTML = TOUR_PRIMARY.map(function (it, i) {
       var rest = i >= 3 ? ' tour-rest' : '';
       return '<figure class="tour-item' + rest + ' border border-hbt-border rounded-xl overflow-hidden">'
-        + '<img src="assets/img/' + it[1] + '" alt="' + esc(T('tour.' + (i + 1) + '.title', null, it[0])) + '" class="w-full h-40 object-cover" loading="lazy">'
+        + '<img src="' + esc(asset('assets/img/' + it[1])) + '" alt="' + esc(T('tour.' + (i + 1) + '.title', null, it[0])) + '" class="w-full h-40 object-cover" loading="lazy">'
         + '<figcaption class="p-3 text-xs"><strong class="text-hbt-navy block">0' + (i + 1) + '. ' + esc(T('tour.' + (i + 1) + '.title', null, it[0])) + '</strong>'
         + (i < 3 ? '<span class="text-hbt-body/80 block mt-1 leading-snug">' + esc(T('tour.' + (i + 1) + '.caption', null, it[2])) + '</span>' : '')
         + '</figcaption></figure>';
