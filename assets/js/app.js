@@ -7,6 +7,15 @@
 
   var CFG = window.SITE_CONFIG || {};
 
+  /* ---------- 工具：i18n 取词（i18n.js 未就绪时回落到英文原文） ---------- */
+  function T(key, vars, fallback) {
+    if (window.I18N && window.I18N.ready) return window.I18N.t(key, vars);
+    if (fallback !== undefined) return String(fallback).replace(/\{(\w+)\}/g, function (m, k) {
+      return vars && vars[k] !== undefined ? vars[k] : m;
+    });
+    return key;
+  }
+
   /* ---------- 工具：按路径读配置 ---------- */
   function get(path, fallback) {
     var cur = CFG;
@@ -34,6 +43,16 @@
       var value = get(key);
       if (!value) { node.textContent = ''; return; }
       var suffix = node.getAttribute('data-suffix');
+      // data-config-i18n：值本身是文案（如 "1–2 weeks"），需要按语言改写
+      if (node.getAttribute('data-config-i18n') === 'true') {
+        var lang = (window.I18N && window.I18N.lang) || 'en';
+        var map = {
+          '1–2 weeks': { ms: '1–2 minggu', th: '1–2 สัปดาห์', vi: '1–2 tuần' },
+          '4–14': { ms: '4–14 hari', th: '4–14 วัน', vi: '4–14 ngày' },
+          '4–14 days': { ms: '4–14 hari', th: '4–14 วัน', vi: '4–14 ngày' }
+        };
+        if (map[value] && map[value][lang]) value = map[value][lang];
+      }
       node.textContent = value + (suffix || '');
     });
 
@@ -57,7 +76,7 @@
       var num = get('contact.phoneDisplay', '');
       var isPlaceholder = !num || /0000/.test(num) || /X{3,}/i.test(num);
       if (isPlaceholder) {
-        node.textContent = 'Available on request';
+        node.textContent = T('contact.phoneOnRequest', null, 'Available on request');
         node.className = 'text-white/70 text-xs italic';
       } else {
         node.textContent = num;
@@ -114,18 +133,18 @@
         + '    </div>'
         + '    <div class="p-6">'
         + '      <div class="flex items-start justify-between gap-3">'
-        + '        <h3 class="text-lg font-bold text-hbt-navy">' + esc(p.title) + '</h3>'
-        + '        <span class="shrink-0 bg-hbt-greenLight text-hbt-green text-[10px] font-bold tracking-wide px-2 py-1 rounded border border-hbt-green/25 whitespace-nowrap">' + esc(p.tag) + '</span>'
+        + '        <h3 class="text-lg font-bold text-hbt-navy">' + esc(T('prod.' + p.id.replace('-', '_') + '.title', null, p.title)) + '</h3>'
+        + '        <span class="shrink-0 bg-hbt-greenLight text-hbt-green text-[10px] font-bold tracking-wide px-2 py-1 rounded border border-hbt-green/25 whitespace-nowrap">' + esc(T('prod.' + p.id.replace('-', '_') + '.tag', null, p.tag)) + '</span>'
         + '      </div>'
-        + '      <p class="text-xs sm:text-sm text-hbt-body mt-2 leading-relaxed">' + esc(p.desc) + '</p>'
+        + '      <p class="text-xs sm:text-sm text-hbt-body mt-2 leading-relaxed">' + esc(T('prod.' + p.id.replace('-', '_') + '.desc', null, p.desc)) + '</p>'
         + '      <div class="mt-4 pt-3 border-t border-hbt-border grid grid-cols-2 gap-2 text-xs">'
-        + '        <div><span class="text-hbt-body/70">Formats: </span><strong class="text-hbt-navy">' + esc(p.specs) + '</strong></div>'
-        + '        <div><span class="text-hbt-body/70">MOQ: </span><strong class="text-hbt-amber">' + (moq ? esc(moq) + ' cans' : 'on request') + '</strong></div>'
+        + '        <div><span class="text-hbt-body/70">' + esc(T('products.label.formats', null, 'Formats')) + ': </span><strong class="text-hbt-navy">' + esc(T('prod.' + p.id.replace('-', '_') + '.specs', null, p.specs)) + '</strong></div>'
+        + '        <div><span class="text-hbt-body/70">' + esc(T('products.label.moq', null, 'MOQ')) + ': </span><strong class="text-hbt-amber">' + (moq ? esc(moq) + ' cans' : 'on request') + '</strong></div>'
         + '      </div>'
         + '    </div>'
         + '  </div>'
         + '  <div class="px-6 pb-6 flex items-center gap-2.5">'
-        + '    <button type="button" data-quick="' + esc(p.title) + '" class="flex-1 text-center bg-hbt-green hover:bg-hbt-greenDark text-white text-xs font-semibold py-3 rounded transition min-h-[44px] inline-flex items-center justify-center">Request samples →</button>'
+        + '    <button type="button" data-quick="' + esc(T('prod.' + p.id.replace('-', '_') + '.title', null, p.title)) + '" class="flex-1 text-center bg-hbt-green hover:bg-hbt-greenDark text-white text-xs font-semibold py-3 rounded transition min-h-[44px] inline-flex items-center justify-center">' + esc(T('products.cta', null, 'Request samples')) + ' →</button>'
         + '  </div>'
         + '</article>';
     }).join('');
@@ -152,12 +171,12 @@
     var host = el('stat-grid');
     if (!host) return;
     host.innerHTML = (CFG.stats || []).map(function (s) {
-      var show = s.value ? esc(s.value) : '<span class="text-base text-hbt-body/50">To be confirmed</span>';
-      var noteHtml = s.note ? '  <div class="text-[11px] text-hbt-body/50 mt-1 font-mono">' + esc(s.note) + '</div>' : '';
+      var show = s.value ? esc(s.value) : '<span class="text-base text-hbt-body/50">' + esc(T('stats.tbc', null, 'To be confirmed')) + '</span>';
+      var noteHtml = s.note ? '  <div class="text-[11px] text-hbt-body/50 mt-1 font-mono">' + esc(s.noteKey ? T(s.noteKey, null, s.note) : s.note) + '</div>' : '';
       return ''
         + '<div class="soft-card p-6 sm:p-8 text-center bg-white">'
         + '  <div class="text-3xl sm:text-4xl font-extrabold text-hbt-navy font-mono">' + show + '</div>'
-        + '  <div class="text-xs sm:text-sm font-bold text-hbt-body mt-1">' + esc(s.label) + '</div>'
+        + '  <div class="text-xs sm:text-sm font-bold text-hbt-body mt-1">' + esc(s.label ? T(s.labelKey || '', null, s.label) : '') + '</div>'
         + noteHtml
         + '</div>';
     }).join('');
@@ -180,9 +199,9 @@
     if (!host) return;
     host.innerHTML = STEPS.map(function (s, i) {
       return '<li class="bg-white p-4 rounded-xl border border-hbt-border">'
-        + '<div class="font-mono text-xs font-bold text-hbt-green">STEP ' + String(i + 1).padStart(2, '0') + '</div>'
-        + '<div class="font-bold text-sm text-hbt-navy mt-1">' + esc(s[0]) + '</div>'
-        + '<p class="text-xs text-hbt-body mt-1">' + esc(s[1]) + '</p>'
+        + '<div class="font-mono text-xs font-bold text-hbt-green">' + esc(T('process.stepLabel', null, 'STEP')) + ' ' + String(i + 1).padStart(2, '0') + '</div>'
+        + '<div class="font-bold text-sm text-hbt-navy mt-1">' + esc(T('process.step' + (i + 1) + '.title', null, s[0])) + '</div>'
+        + '<p class="text-xs text-hbt-body mt-1">' + esc(T('process.step' + (i + 1) + '.body', { sampleDays: get('business.sampleDays', '1-2 weeks'), samplePolicy: get('business.samplePolicy', 'Free sampling') }, s[1])) + '</p>'
         + '</li>';
     }).join('');
   }
@@ -196,15 +215,15 @@
     var cards = [
       {
         img: 'assets/img/packaging-materials-sample.webp',
-        kicker: 'PACKAGING FORMATS',
-        title: 'Tub, tin, pouch and sachet — all four in-house',
-        body: 'The same formula can ship in a 5 lb tub for gyms, a metal can for retail shelves, or 25 g sachets for single-serve trial packs. Format choice drives freight cost more than formula does.'
+        kicker: T('pack.kicker', null, 'PACKAGING FORMATS'),
+        title: T('pack.title', null, 'Tub, tin, pouch and sachet — all four in-house'),
+        body: T('pack.body', null, 'The same formula can ship in a 5 lb tub for gyms, a metal can for retail shelves, or 25 g sachets for single-serve trial packs. Format choice drives freight cost more than formula does.')
       },
       {
         img: 'assets/img/flavour-sample-cups.webp',
-        kicker: 'FLAVOUR DEVELOPMENT',
-        title: 'Taste testing before you commit to a production run',
-        body: 'Flavour directions are developed as small powder samples first. You approve the taste and dispersion in a cup of water before any commercial batch is scheduled.'
+        kicker: T('flavour.kicker', null, 'FLAVOUR DEVELOPMENT'),
+        title: T('flavour.title', null, 'Taste testing before you commit to a production run'),
+        body: T('flavour.body', null, 'Flavour directions are developed as small powder samples first. You approve the taste and dispersion in a cup of water before any commercial batch is scheduled.')
       }
     ];
     host.innerHTML = cards.map(function (c) {
@@ -254,10 +273,10 @@
     };
 
     host.innerHTML = (CFG.certificates || []).map(function (c) {
-      var m = meta[c.key] || { tone: 'wait', text: 'Copy on request' };
+      var m = meta[c.key] || { tone: 'wait', text: T('certs.status.copyOnRequest', null, 'Copy on request') };
       var hasReal = show && c.file;
       var status = hasReal
-        ? '<button type="button" data-cert="' + esc(c.file) + '" data-cert-name="' + esc(c.name) + '" class="cert-open">View copy</button>'
+        ? '<button type="button" data-cert="' + esc(c.file) + '" data-cert-name="' + esc(c.name) + '" class="cert-open">' + esc(T('certs.viewCopy', null, 'View copy')) + '</button>'
         : '<span class="cert-status cert-status-' + m.tone + '">' + icons[m.tone] + '<span>' + esc(m.text) + '</span></span>';
 
       return ''
@@ -349,19 +368,19 @@
     if (!host) return;
     if (!get('flags.showFactoryGallery', false)) {
       host.innerHTML = '<div class="sm:col-span-2 lg:col-span-3 text-center text-sm text-hbt-body p-8">'
-        + 'Facility photos are being collected. Request the latest photo pack with your quote.</div>';
+        + esc(T('tour.empty', null, 'Facility photos are being collected. Request the latest photo pack with your quote.')) + '</div>';
       return;
     }
     host.innerHTML = TOUR_PRIMARY.map(function (it, i) {
       var rest = i >= 3 ? ' tour-rest' : '';
       return '<figure class="tour-item' + rest + ' border border-hbt-border rounded-xl overflow-hidden">'
-        + '<img src="assets/img/' + it[1] + '" alt="' + it[0] + '" class="w-full h-40 object-cover" loading="lazy">'
-        + '<figcaption class="p-3 text-xs"><strong class="text-hbt-navy block">0' + (i + 1) + '. ' + it[0] + '</strong>'
-        + (i < 3 ? '<span class="text-hbt-body/80 block mt-1 leading-snug">' + it[2] + '</span>' : '')
+        + '<img src="assets/img/' + it[1] + '" alt="' + esc(T('tour.' + (i + 1) + '.title', null, it[0])) + '" class="w-full h-40 object-cover" loading="lazy">'
+        + '<figcaption class="p-3 text-xs"><strong class="text-hbt-navy block">0' + (i + 1) + '. ' + esc(T('tour.' + (i + 1) + '.title', null, it[0])) + '</strong>'
+        + (i < 3 ? '<span class="text-hbt-body/80 block mt-1 leading-snug">' + esc(T('tour.' + (i + 1) + '.caption', null, it[2])) + '</span>' : '')
         + '</figcaption></figure>';
     }).join('')
     + '<div class="sm:col-span-2 lg:col-span-3 text-center">'
-    + '  <button type="button" class="tour-more text-xs font-bold text-hbt-green underline" data-action="tour-expand">Show all ' + TOUR_PRIMARY.length + ' photos</button>'
+    + '  <button type="button" class="tour-more text-xs font-bold text-hbt-green underline" data-action="tour-expand">' + esc(T('tour.more', { n: TOUR_PRIMARY.length }, 'Show all ' + TOUR_PRIMARY.length + ' photos')) + '</button>'
     + '</div>';
   }
 
@@ -406,12 +425,12 @@
   }
 
   function validate(d) {
-    if (!d.name.trim()) return 'Please enter your name.';
-    if (!d.company.trim()) return 'Please enter your company name.';
-    if (!d.contact.trim()) return 'Please enter an email or WhatsApp number.';
-    if (!d.market) return 'Please select a target market.';
+    if (!d.name.trim()) return T('msg.err.name', null, 'Please enter your name.');
+    if (!d.company.trim()) return T('msg.err.company', null, 'Please enter your company name.');
+    if (!d.contact.trim()) return T('msg.err.contact', null, 'Please enter an email or WhatsApp number.');
+    if (!d.market) return T('msg.err.market', null, 'Please select a target market.');
     var consent = el('rfq-consent');
-    if (consent && !consent.checked) return 'Please tick the consent box so we can reply.';
+    if (consent && !consent.checked) return T('msg.err.consent', null, 'Please tick the consent box so we can reply.');
     return '';
   }
 
@@ -423,7 +442,7 @@
       e.preventDefault();
       var d = collectRFQ();
       var err = validate(d);
-      if (err) { setStatus('Could not open your email app: ' + err + '. Please use WhatsApp or email us instead.', false); return; }
+      if (err) { setStatus(err, false); return; }
 
       var subject = 'OEM enquiry — ' + d.company + ' (' + d.market + ')';
       var url = 'mailto:' + get('contact.email')
@@ -431,7 +450,7 @@
         + '&body=' + encodeURIComponent(buildText(d));
 
       window.location.href = url;
-      setStatus('Your email app should open with the enquiry filled in. If nothing happens, use the WhatsApp button or email us directly at ' + get('contact.email'), true);
+      setStatus(T('msg.ok.email', { email: get('contact.email') }, 'Your email app should open with the enquiry filled in. If nothing happens, use the WhatsApp button or email us directly at ' + get('contact.email')), true);
     });
 
     document.addEventListener('click', function (e) {
@@ -440,9 +459,9 @@
       var err = validate(d);
       if (err) { setStatus('Could not open your email app: ' + err + '. Please use WhatsApp or email us instead.', false); return; }
       var num = get('contact.whatsappNumber');
-      if (!num) { setStatus('WhatsApp number is not configured yet. Please email ' + get('contact.email'), false); return; }
+      if (!num) { setStatus(T('msg.err.nonumber', { email: get('contact.email') }, 'WhatsApp number is not configured yet. Please email ' + get('contact.email')), false); return; }
       window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(buildText(d)), '_blank', 'noopener');
-      setStatus('WhatsApp opened in a new tab.', true);
+      setStatus(T('msg.ok.whatsapp', null, 'WhatsApp opened in a new tab.'), true);
     });
   }
 
@@ -455,7 +474,7 @@
       if (!btn) return;
       var title = btn.getAttribute('data-quick');
       var notes = el('rfq-notes');
-      if (notes && !notes.value) notes.value = 'Interested in: ' + title + '.';
+      if (notes && !notes.value) notes.value = T('msg.interestPrefill', { title: title }, 'Interested in: ' + title + '.');
       var contact = el('contact');
       if (contact) contact.scrollIntoView({ behavior: 'smooth' });
       setTimeout(function () { if (el('rfq-name')) el('rfq-name').focus(); }, 450);
@@ -467,9 +486,42 @@
     /* 保留挂载点：首屏图由静态 <img> 直接渲染 */
   }
 
+  /* ======================================================================
+     10. 语言切换器：hover/点击展开菜单，当前语言高亮
+     ====================================================================== */
+  function bindLangSwitch() {
+    var wrap = document.querySelector('.lang-switch');
+    if (!wrap) return;
+    var btn = wrap.querySelector('.lang-btn');
+    var menu = wrap.querySelector('.lang-menu');
+    var cur = (window.I18N && window.I18N.lang) || 'en';
+    var label = wrap.querySelector('.lang-current');
+    if (label) label.textContent = cur.toUpperCase();
+    wrap.querySelectorAll('.lang-item').forEach(function (a) {
+      var on = a.getAttribute('data-lang') === cur;
+      if (on) a.className += ' bg-hbt-greenLight font-bold text-hbt-green';
+    });
+
+    function close() { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); }
+    function open() { menu.classList.remove('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      menu.classList.contains('hidden') ? open() : close();
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  }
+
   /* ---------- 启动 ---------- */
   function boot() {
     hydrateConfig();
+    if (window.i18nApply) window.i18nApply(document);
+    bindLangSwitch();
     bindHeroVisual();
     renderProducts();
     renderStats();
@@ -482,6 +534,12 @@
     bindForm();
     bindQuickInquire();
   }
+
+  // i18n 字典就绪后重新渲染一遍（字典可能晚于 DOMContentLoaded）
+  document.addEventListener('i18n-ready', function () {
+    if (window.i18nApply) window.i18nApply(document);
+    renderProducts(); renderStats(); renderSteps(); renderCapability(); renderCerts(); renderTour();
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);

@@ -6,13 +6,13 @@
   <title>FoodHub SCM | Powder Drink & Protein Powder OEM/ODM Manufacturer</title>
   <meta name="description" content="OEM/ODM manufacturer of protein powder, meal replacement and instant powder drinks for Malaysia and Vietnam. Custom formula, 100-can minimum order, 4-14 day lead time.">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://foodhubscm.com/">
+  <link rel="canonical" href="https://foodhubscm.cn/">
 
   <!-- Open Graph / 分享卡片 -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="FoodHub SCM | Powder Drink & Protein Powder OEM/ODM">
   <meta property="og:description" content="Custom formulation and private label manufacturing of protein powder and instant drinks. 100-can MOQ, 4-14 day lead time.">
-  <meta property="og:url" content="https://foodhubscm.com/">
+  <meta property="og:url" content="https://foodhubscm.cn/">
 
   <!-- 字体：preconnect + 单一请求；display=swap 防阻塞渲染 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,6 +42,12 @@
     }
   </script>
   <link rel="stylesheet" href="assets/css/site.css">
+  <!-- hreflang：四语言互指 -->
+  <link rel="alternate" hreflang="en" href="https://foodhubscm.cn/">
+  <link rel="alternate" hreflang="ms" href="https://foodhubscm.cn/ms/">
+  <link rel="alternate" hreflang="th" href="https://foodhubscm.cn/th/">
+  <link rel="alternate" hreflang="vi" href="https://foodhubscm.cn/vi/">
+  <link rel="alternate" hreflang="x-default" href="https://foodhubscm.cn/">
 </head>
 
 <body class="selection:bg-hbt-green selection:text-white">
@@ -56,7 +62,7 @@
         <span class="hidden md:inline text-white/25">|</span>
         <span class="hidden md:inline-flex items-center gap-1.5 text-hbt-greenSoft text-[11px]">
           <span class="w-2 h-2 rounded-full bg-hbt-green"></span>
-          <span>Powder Drink &amp; Protein OEM/ODM · Malaysia &amp; Vietnam</span>
+          <span data-i18n="topbar.badge">Powder Drink &amp; Protein OEM/ODM · Malaysia &amp; Vietnam</span>
         </span>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
@@ -81,18 +87,31 @@
       </a>
 
       <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-hbt-navy" aria-label="Main navigation">
-        <a href="#products" class="hover:text-hbt-green transition py-2">Products</a>
-        <a href="#process" class="hover:text-hbt-green transition py-2">OEM Process</a>
-        <a href="#facility" class="hover:text-hbt-green transition py-2">Facility</a>
-        <a href="#certifications" class="hover:text-hbt-green transition py-2">Certifications</a>
-        <a href="#contact" class="hover:text-hbt-green transition py-2">Contact</a>
+        <a href="#products" class="hover:text-hbt-green transition py-2" data-i18n="nav.products">Products</a>
+        <a href="#process" class="hover:text-hbt-green transition py-2" data-i18n="nav.process">OEM Process</a>
+        <a href="#facility" class="hover:text-hbt-green transition py-2" data-i18n="nav.facility">Facility</a>
+        <a href="#certifications" class="hover:text-hbt-green transition py-2" data-i18n="nav.certifications">Certifications</a>
+        <a href="#contact" class="hover:text-hbt-green transition py-2" data-i18n="nav.contact">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <a data-config-href="whatsapp" href="#contact" aria-label="WhatsApp Us"
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div class="relative lang-switch">
+          <button type="button" class="lang-btn inline-flex items-center gap-1 text-xs font-semibold text-hbt-navy border border-hbt-border rounded px-2 py-2 hover:bg-hbt-greenLight transition min-h-[40px]"
+                  aria-haspopup="true" aria-expanded="false" aria-label="Language">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg>
+            <span class="lang-current uppercase">EN</span>
+          </button>
+          <div class="lang-menu absolute right-0 top-full mt-1.5 w-40 bg-white border border-hbt-border rounded-lg shadow-lg py-1 hidden z-50">
+            <a href="/" data-lang="en" class="lang-item block px-3 py-2 text-xs hover:bg-hbt-greenLight">English</a>
+            <a href="/ms/" data-lang="ms" class="lang-item block px-3 py-2 text-xs hover:bg-hbt-greenLight">Bahasa Melayu</a>
+            <a href="/th/" data-lang="th" class="lang-item block px-3 py-2 text-xs hover:bg-hbt-greenLight">ไทย</a>
+            <a href="/vi/" data-lang="vi" class="lang-item block px-3 py-2 text-xs hover:bg-hbt-greenLight">Tiếng Việt</a>
+          </div>
+        </div>
+        <a data-config-href="whatsapp" href="#contact" aria-label="WhatsApp Us" data-i18n="nav.whatsapp" data-i18n-attr="aria-label"
            class="bg-hbt-green hover:bg-hbt-greenDark text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 py-2.5 sm:py-3 rounded inline-flex items-center gap-1.5 sm:gap-2 shadow-sm transition whitespace-nowrap">
           <img src="assets/img/icon-whatsapp.png" alt="" aria-hidden="true" class="ico ico-on-dark">
-          <span class="hidden sm:inline">WhatsApp Us</span>
+          <span class="hidden sm:inline" data-i18n="nav.whatsapp">WhatsApp Us</span>
         </a>
       </div>
     </div>
@@ -112,14 +131,14 @@
           <div class="lg:col-span-6 space-y-6">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-hbt-green/30 text-hbt-green text-xs font-bold shadow-sm">
               <span class="w-2 h-2 rounded-full bg-hbt-green"></span>
-              <span>ONE-STOP POWDER DRINK &amp; PROTEIN OEM / ODM</span>
+              <span data-i18n="hero.kicker">ONE-STOP POWDER DRINK &amp; PROTEIN OEM / ODM</span>
             </div>
 
             <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-hbt-navy leading-[1.2]">
-              Custom protein powder &amp; instant drink manufacturing, from formula to shelf
+              <span data-i18n="hero.title">Custom protein powder &amp; instant drink manufacturing, from formula to shelf</span>
             </h1>
 
-            <p class="text-sm sm:text-base text-hbt-body leading-relaxed">
+            <p class="text-sm sm:text-base text-hbt-body leading-relaxed" data-i18n="hero.body">
               We are a contract manufacturer of protein powders, meal replacements and instant powder
               drinks. You bring the brand and the market; we handle formulation, packaging format and
               export documentation. Every order is produced to your specification.
@@ -130,25 +149,25 @@
 
             <!-- 资质徽章：证书未交付前只写"体系"，不写"已认证" -->
             <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold text-hbt-navy" data-badge-region>
-              <span class="px-3 py-1 rounded bg-white border border-hbt-border">ISO 22000 system</span>
-              <span class="px-3 py-1 rounded bg-white border border-hbt-border">HACCP system</span>
-              <span class="px-3 py-1 rounded bg-white border border-hbt-border">SC food production licence</span>
-              <span class="px-3 py-1 rounded bg-white border border-hbt-border">GACC export registration</span>
+              <span class="px-3 py-1 rounded bg-white border border-hbt-border" data-i18n="hero.badge.iso">ISO 22000 system</span>
+              <span class="px-3 py-1 rounded bg-white border border-hbt-border" data-i18n="hero.badge.haccp">HACCP system</span>
+              <span class="px-3 py-1 rounded bg-white border border-hbt-border" data-i18n="hero.badge.sc">SC food production licence</span>
+              <span class="px-3 py-1 rounded bg-white border border-hbt-border" data-i18n="hero.badge.gacc">GACC export registration</span>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-hbt-navy">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-hbt-green/40 font-semibold">
                 <span class="w-1.5 h-1.5 rounded-full bg-hbt-green"></span>
-                Free sampling · <span data-config="business.sampleDays"></span>
+                <span data-i18n="hero.freeSampling">Free sampling</span> · <span data-config="business.sampleDays" data-config-i18n="true"></span>
               </span>
             </div>
 
             <div class="flex flex-wrap items-center gap-3.5 pt-2">
               <a href="#contact" class="bg-hbt-green hover:bg-hbt-greenDark text-white font-semibold px-7 py-3.5 rounded text-sm inline-flex items-center gap-2 shadow-sm transition">
-                Request samples &amp; quote <span aria-hidden="true">→</span>
+                <span data-i18n="hero.cta.primary">Request samples &amp; quote</span> <span aria-hidden="true">→</span>
               </a>
               <a href="#products" class="bg-white border border-hbt-navy text-hbt-navy hover:bg-hbt-navy hover:text-white font-semibold px-7 py-3.5 rounded text-sm inline-flex items-center gap-2 transition">
-                See product lines
+                <span data-i18n="hero.cta.secondary">See product lines</span>
               </a>
             </div>
           </div>
@@ -163,9 +182,9 @@
               <img src="assets/img/hero-main.webp" alt="Finished protein powder tub, adult milk powder can and stand-up pouch staged on an export pallet in a warehouse dispatch area, ready for shipment"
                    data-photo class="w-full h-auto aspect-[5/4] sm:h-[460px] lg:h-[520px] object-cover">
               <figcaption class="hero-proof">
-                <div class="hero-proof-item"><span class="hero-proof-k">MOQ</span><span class="hero-proof-v" data-config="business.moqCans" data-suffix="+"></span></div>
-                <div class="hero-proof-item"><span class="hero-proof-k">Lead time</span><span class="hero-proof-v"><span data-config="business.leadTimeDays"></span>&nbsp;days</span></div>
-                <div class="hero-proof-item"><span class="hero-proof-k">Certified systems</span><span class="hero-proof-v">4</span></div>
+                <div class="hero-proof-item"><span class="hero-proof-k" data-i18n="hero.proof.moq">MOQ</span><span class="hero-proof-v" data-config="business.moqCans" data-suffix="+"></span></div>
+                <div class="hero-proof-item"><span class="hero-proof-k" data-i18n="hero.proof.lead">Lead time</span><span class="hero-proof-v"><span data-config="business.leadTimeDays"></span>&nbsp;<span data-i18n="hero.proof.days">days</span></span></div>
+                <div class="hero-proof-item"><span class="hero-proof-k" data-i18n="hero.proof.systems">Certified systems</span><span class="hero-proof-v">4</span></div>
               </figcaption>
             </figure>
           </div>
@@ -179,21 +198,21 @@
          ============================================================ -->
     <section id="products" class="py-16 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div class="text-center max-w-3xl mx-auto mb-10">
-        <div class="text-hbt-green font-bold text-sm uppercase tracking-wider mb-2">What we can produce</div>
+        <div class="text-hbt-green font-bold text-sm uppercase tracking-wider mb-2" data-i18n="products.kicker">What we can produce</div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-hbt-navy">
-          Six production formats, formulated to your brief
+          <span data-i18n="products.title">Six production formats, formulated to your brief</span>
         </h2>
         <p class="text-sm sm:text-base text-hbt-body mt-3">
-          We are a contract manufacturer, so there is no fixed catalogue — what follows is the format
+          <span data-i18n="products.body">We are a contract manufacturer, so there is no fixed catalogue — what follows is the format
           capability of our partner lines. Formula, flavour, protein level and packaging are set per
-          order, from 100 cans.
+          order, from 100 cans.</span>
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-2.5 mt-6" data-filter-region>
-          <button type="button" data-filter="all" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-green text-white shadow-sm transition">All (6)</button>
-          <button type="button" data-filter="protein" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition">Protein</button>
-          <button type="button" data-filter="meal" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition">Meal replacement</button>
-          <button type="button" data-filter="beverage" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition">Beverages &amp; bulk</button>
+          <button type="button" data-filter="all" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-green text-white shadow-sm transition" data-i18n="products.filter.all">All (6)</button>
+          <button type="button" data-filter="protein" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition" data-i18n="products.filter.protein">Protein</button>
+          <button type="button" data-filter="meal" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition" data-i18n="products.filter.meal">Meal replacement</button>
+          <button type="button" data-filter="beverage" class="prod-tab px-4 py-2.5 sm:py-2 rounded-full text-xs sm:text-sm font-semibold min-h-[44px] inline-flex items-center bg-hbt-greenLight text-hbt-navy hover:bg-hbt-green hover:text-white transition" data-i18n="products.filter.beverage">Beverages &amp; bulk</button>
         </div>
       </div>
 
@@ -212,9 +231,9 @@
         <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
           <div class="lg:col-span-6 space-y-5">
-            <div class="text-hbt-green font-bold text-sm uppercase tracking-wider">About us</div>
+            <div class="text-hbt-green font-bold text-sm uppercase tracking-wider" data-i18n="about.kicker">About us</div>
             <h2 class="text-2xl sm:text-4xl font-extrabold text-hbt-navy leading-tight">
-              A supply-chain partner built for private-label powder drinks
+              <span data-i18n="about.title">A supply-chain partner built for private-label powder drinks</span>
             </h2>
             <p class="text-sm sm:text-base text-hbt-body leading-relaxed">
               <strong data-config="company.nameEn"></strong> is based in Guangzhou and works with
@@ -234,26 +253,26 @@
             <div class="grid sm:grid-cols-2 gap-3 pt-2 text-xs sm:text-sm font-semibold text-hbt-navy">
               <div class="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-hbt-border">
                 <span class="w-5 h-5 rounded-full bg-hbt-green text-white flex items-center justify-center shrink-0"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span>Formulation and flavour development</span>
+                <span data-i18n="about.bullet1">Formulation and flavour development</span>
               </div>
               <div class="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-hbt-border">
                 <span class="w-5 h-5 rounded-full bg-hbt-green text-white flex items-center justify-center shrink-0"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span>Tub, can, pouch and stick formats</span>
+                <span data-i18n="about.bullet2">Tub, can, pouch and stick formats</span>
               </div>
               <div class="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-hbt-border">
                 <span class="w-5 h-5 rounded-full bg-hbt-green text-white flex items-center justify-center shrink-0"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span>Batch COA and export documentation</span>
+                <span data-i18n="about.bullet3">Batch COA and export documentation</span>
               </div>
               <div class="flex items-center gap-2.5 bg-white p-3 rounded-lg border border-hbt-border">
                 <span class="w-5 h-5 rounded-full bg-hbt-green text-white flex items-center justify-center shrink-0"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <span>Malaysia and Vietnam market coordination</span>
+                <span data-i18n="about.bullet4">Malaysia and Vietnam market coordination</span>
               </div>
             </div>
 
             <div class="pt-2 flex flex-wrap gap-3">
               <button type="button" data-action="open-tour"
                       class="bg-hbt-green hover:bg-hbt-greenDark text-white font-semibold px-6 py-3 rounded text-sm inline-flex items-center gap-2 shadow-sm transition">
-                <span aria-hidden="true">▶</span> Facility tour
+                <span aria-hidden="true">▶</span> <span data-i18n="about.facilityCta">Facility tour</span>
               </button>
             </div>
           </div>
@@ -276,7 +295,7 @@
                   <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
                 </span>
                 <span class="mt-4 px-4 py-1.5 rounded-full bg-hbt-navy/85 text-white text-xs font-bold tracking-wide">
-                  See the lines we coordinate
+                  <span data-i18n="about.coverCaption">See the lines we coordinate</span>
                 </span>
               </span>
             </button>
@@ -300,9 +319,9 @@
          ============================================================ -->
     <section id="process" class="deferred-section py-16 lg:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="text-hbt-green font-bold text-sm uppercase tracking-wider mb-2">Turnkey Process</div>
+        <div class="text-hbt-green font-bold text-sm uppercase tracking-wider mb-2" data-i18n="process.kicker">Turnkey Process</div>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-hbt-navy">
-          From brief to shipment in six steps
+          <span data-i18n="process.title">From brief to shipment in six steps</span>
         </h2>
       </div>
 
@@ -340,7 +359,7 @@
       <div class="bg-hbt-greenLight rounded-2xl p-6 sm:p-8 border border-hbt-border">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-2">
           <h3 class="text-lg sm:text-xl font-bold text-hbt-navy">Six-step OEM workflow</h3>
-          <span class="text-xs font-mono text-hbt-green font-bold">TURNKEY PRIVATE LABEL</span>
+          <span class="text-xs font-mono text-hbt-green font-bold" data-i18n="choice.kicker">TURNKEY PRIVATE LABEL</span>
         </div>
         <ol class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4" id="process-steps"><!-- 由 app.js 渲染 --></ol>
       </div>
@@ -352,8 +371,8 @@
     <section class="py-16 lg:py-20 bg-hbt-lightGray border-y border-hbt-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
-          <div class="text-hbt-green font-bold text-sm uppercase tracking-wider mb-2">What you can choose</div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-hbt-navy">Format and flavour, decided before production</h2>
+          <div class="text-hbt-green font-bold text-sm uppercase tracking-wider mb-2"><span data-i18n="choice.title">What you can choose</span></div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-hbt-navy"><span data-i18n="flow.title">Format and flavour, decided before production</span></h2>
         </div>
         <div class="grid md:grid-cols-2 gap-7" id="capability-grid"><!-- 由 app.js 渲染 --></div>
       </div>
@@ -367,13 +386,13 @@
     <section id="certifications" class="deferred-section py-16 lg:py-20 bg-hbt-lightGray border-t border-hbt-border">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10">
-          <div class="text-hbt-green font-bold text-sm uppercase tracking-wider mb-1">Facility &amp; Certifications</div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-hbt-navy">Quality systems and export compliance</h2>
+          <div class="text-hbt-green font-bold text-sm uppercase tracking-wider mb-1" data-i18n="certs.kicker">Facility &amp; Certifications</div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-hbt-navy"><span data-i18n="certs.title">Quality systems and export compliance</span></h2>
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="cert-grid"><!-- 由 app.js 渲染 --></div>
 
-        <p class="text-xs text-hbt-body/70 mt-6 max-w-3xl leading-relaxed">
+        <p class="text-xs text-hbt-body/70 mt-6 max-w-3xl leading-relaxed" data-i18n="certs.body">
           Certificate copies and scope are shared with qualified buyers during the quotation stage.
           Certificate numbers and validity dates are published on this page only after the scanned
           originals are verified.
@@ -394,13 +413,13 @@
 
           <div class="lg:col-span-5 space-y-6">
             <div>
-              <div class="text-hbt-green font-bold text-sm uppercase tracking-wider mb-1">Contact</div>
+              <div class="text-hbt-green font-bold text-sm uppercase tracking-wider mb-1" data-i18n="contact.kicker">Contact</div>
               <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-                Request samples and a quotation
+                <span data-i18n="contact.title">Request samples and a quotation</span>
               </h2>
               <p class="text-sm text-white/75 mt-3 leading-relaxed">
-                Tell us the format, protein level and target market. We reply with formulation
-                options, MOQ and a price range within one business day.
+                <span data-i18n="contact.body">Tell us the format, protein level and target market. We reply with formulation
+                options, MOQ and a price range within one business day.</span>
               </p>
             </div>
 
@@ -434,18 +453,18 @@
           <div class="lg:col-span-7">
             <form id="rfq-form" class="bg-white text-hbt-navy p-6 sm:p-8 rounded-2xl shadow-2xl space-y-4" novalidate>
               <div class="flex items-center justify-between border-b border-hbt-border pb-3">
-                <h3 class="text-lg sm:text-xl font-extrabold text-hbt-navy">Sample &amp; quotation request</h3>
-                <span class="text-xs font-mono text-hbt-green font-bold">SAME-DAY FIRST REPLY</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-hbt-navy"><span data-i18n="form.kicker">Sample &amp; quotation request</span></h3>
+                <span class="text-xs font-mono text-hbt-green font-bold"><span data-i18n="form.badge">SAME-DAY FIRST REPLY</span></span>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="rfq-name" class="block text-xs font-bold text-hbt-body mb-1">Your name *</label>
+                  <label for="rfq-name" class="block text-xs font-bold text-hbt-body mb-1" data-i18n="form.name">Your name *</label>
                   <input id="rfq-name" name="name" type="text" required autocomplete="name"
                          class="w-full px-3.5 py-2.5 rounded-lg bg-hbt-lightGray border border-hbt-border text-sm focus:outline-none focus:border-hbt-green">
                 </div>
                 <div>
-                  <label for="rfq-company" class="block text-xs font-bold text-hbt-body mb-1">Company *</label>
+                  <label for="rfq-company" class="block text-xs font-bold text-hbt-body mb-1" data-i18n="form.company">Company *</label>
                   <input id="rfq-company" name="company" type="text" required autocomplete="organization"
                          class="w-full px-3.5 py-2.5 rounded-lg bg-hbt-lightGray border border-hbt-border text-sm focus:outline-none focus:border-hbt-green">
                 </div>
@@ -453,49 +472,49 @@
 
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="rfq-contact" class="block text-xs font-bold text-hbt-body mb-1">Email or WhatsApp *</label>
+                  <label for="rfq-contact" class="block text-xs font-bold text-hbt-body mb-1" data-i18n="form.contact">Email or WhatsApp *</label>
                   <input id="rfq-contact" name="contact" type="text" required autocomplete="email"
-                         placeholder="name@company.com or +60 12 345 6789"
+                         placeholder="name@company.com or +60 12 345 6789" data-i18n="form.contactPlaceholder" data-i18n-attr="placeholder"
                          class="w-full px-3.5 py-2.5 rounded-lg bg-hbt-lightGray border border-hbt-border text-sm focus:outline-none focus:border-hbt-green">
                 </div>
                 <div>
-                  <label for="rfq-market" class="block text-xs font-bold text-hbt-body mb-1">Target market *</label>
+                  <label for="rfq-market" class="block text-xs font-bold text-hbt-body mb-1" data-i18n="form.market">Target market *</label>
                   <select id="rfq-market" name="market" required class="w-full px-3.5 py-2.5 rounded-lg bg-hbt-lightGray border border-hbt-border text-sm focus:outline-none focus:border-hbt-green">
-                    <option value="">Select…</option>
-                    <option>Malaysia</option>
-                    <option>Vietnam</option>
-                    <option>Singapore</option>
-                    <option>Other (specify in notes)</option>
+                    <option value="" data-i18n="form.marketPlaceholder">Select…</option>
+                    <option data-i18n="form.market.malaysia">Malaysia</option>
+                    <option data-i18n="form.market.vietnam">Vietnam</option>
+                    <option data-i18n="form.market.singapore">Singapore</option>
+                    <option data-i18n="form.market.other">Other (specify in notes)</option>
                   </select>
                 </div>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="rfq-product" class="block text-xs font-bold text-hbt-body mb-1">Product interest</label>
+                  <label for="rfq-product" class="block text-xs font-bold text-hbt-body mb-1" data-i18n="form.interest">Product interest</label>
                   <select id="rfq-product" name="product" class="w-full px-3.5 py-2.5 rounded-lg bg-hbt-lightGray border border-hbt-border text-sm focus:outline-none focus:border-hbt-green">
-                    <option>Whey / dual protein powder</option>
-                    <option>Soy / pea protein powder</option>
-                    <option>Meal replacement powder</option>
-                    <option>Instant soy milk / grain drink</option>
-                    <option>Sachet strips / bulk powder</option>
+                    <option data-i18n="form.interest.whey">Whey / dual protein powder</option>
+                    <option data-i18n="form.interest.plant">Soy / pea protein powder</option>
+                    <option data-i18n="form.interest.meal">Meal replacement powder</option>
+                    <option data-i18n="form.interest.soymilk">Instant soy milk / grain drink</option>
+                    <option data-i18n="form.interest.sachet">Sachet strips / bulk powder</option>
                   </select>
                 </div>
                 <div>
-                  <label for="rfq-tier" class="block text-xs font-bold text-hbt-body mb-1">Order type</label>
+                  <label for="rfq-tier" class="block text-xs font-bold text-hbt-body mb-1" data-i18n="form.orderType">Order type</label>
                   <select id="rfq-tier" name="tier" class="w-full px-3.5 py-2.5 rounded-lg bg-hbt-lightGray border border-hbt-border text-sm focus:outline-none focus:border-hbt-green">
-                    <option>Private label (stock can + custom label)</option>
-                    <option>Full ODM (custom formula + printed packaging)</option>
-                    <option>Bulk powder (15–25kg)</option>
-                    <option>Not sure yet — need advice</option>
+                    <option data-i18n="form.orderType.private">Private label (stock can + custom label)</option>
+                    <option data-i18n="form.orderType.odm">Full ODM (custom formula + printed packaging)</option>
+                    <option data-i18n="form.orderType.bulk">Bulk powder (15–25kg)</option>
+                    <option data-i18n="form.orderType.unsure">Not sure yet — need advice</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label for="rfq-notes" class="block text-xs font-bold text-hbt-body mb-1">Notes</label>
+                <label for="rfq-notes" class="block text-xs font-bold text-hbt-body mb-1" data-i18n="form.notes">Notes</label>
                 <textarea id="rfq-notes" name="notes" rows="3"
-                          placeholder="e.g. target retail price, flavour preferences, expected monthly volume"
+                          placeholder="e.g. target retail price, flavour preferences, expected monthly volume" data-i18n="form.notesPlaceholder" data-i18n-attr="placeholder"
                           class="w-full px-3.5 py-2.5 rounded-lg bg-hbt-lightGray border border-hbt-border text-sm focus:outline-none focus:border-hbt-green"></textarea>
               </div>
 
@@ -520,14 +539,14 @@
 
         <footer class="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           <div>
-            © <span id="year"></span> <span data-config="company.nameEn"></span>. All rights reserved.
-            <div class="mt-1 text-[11px] text-white/40"><span data-config="company.nameZh"></span> 保留所有权利</div>
+            © <span id="year"></span> <span data-config="company.nameEn"></span>. <span data-i18n="footer.rights">All rights reserved.</span>
+            <div class="mt-1 text-[11px] text-white/40" data-lang-only="en"><span data-config="company.nameZh"></span> 保留所有权利</div>
           </div>
           <div class="flex flex-wrap gap-x-5 gap-y-1">
-            <a href="index.html" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]">Home</a>
-            <a href="#products" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]">Products</a>
-            <a href="#certifications" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]">Certifications</a>
-            <a href="#contact" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]">Contact</a>
+            <a href="index.html" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]" data-i18n="footer.home">Home</a>
+            <a href="#products" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]" data-i18n="footer.products">Products</a>
+            <a href="#certifications" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]" data-i18n="footer.certifications">Certifications</a>
+            <a href="#contact" class="hover:text-white py-2.5 inline-flex items-center min-h-[44px]" data-i18n="footer.contact">Contact</a>
           </div>
         </footer>
       </div>
@@ -540,7 +559,7 @@
   <dialog id="cert-modal" aria-labelledby="cert-modal-title" class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-hbt-border m-auto">
     <div class="flex items-start justify-between gap-4 pb-3 border-b border-hbt-border">
       <div>
-        <h4 id="cert-modal-title" class="font-bold text-base text-hbt-navy">Certificate</h4>
+        <h4 id="cert-modal-title" class="font-bold text-base text-hbt-navy" data-i18n="contact.label.certificate">Certificate</h4>
         <p id="cert-modal-sub" class="text-xs text-hbt-body mt-0.5"></p>
       </div>
       <button type="button" data-action="close-dialog" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-hbt-navy font-bold text-sm" aria-label="Close"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button>
@@ -554,14 +573,15 @@
   <dialog id="tour-modal" aria-labelledby="tour-modal-title" class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl border border-hbt-border m-auto">
     <div class="flex items-start justify-between gap-4 pb-3 border-b border-hbt-border">
       <div>
-        <div class="text-xs font-bold text-hbt-green uppercase">Facility tour</div>
-        <h4 id="tour-modal-title" class="font-bold text-lg text-hbt-navy">Production lines and laboratory</h4>
+        <div class="text-xs font-bold text-hbt-green uppercase" data-i18n="about.facilityCta">Facility tour</div>
+        <h4 id="tour-modal-title" class="font-bold text-lg text-hbt-navy"><span data-i18n="tour.modal.title">Production lines and laboratory</span></h4>
       </div>
       <button type="button" data-action="close-dialog" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-hbt-navy font-bold text-sm" aria-label="Close"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button>
     </div>
     <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-h-[72vh] overflow-auto p-1" id="tour-grid"><!-- 由 app.js 渲染 --></div>
   </dialog>
 
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/site-config.js"></script>
   <script src="assets/js/app.js"></script>
 </body>

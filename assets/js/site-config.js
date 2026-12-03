@@ -84,10 +84,10 @@ window.SITE_CONFIG = {
 
   /* ---------------- 6. 数字看板（2026-11-27 T3 补齐后，仅保留可核实项） ---------------- */
   stats: [
-    { value: "6", label: "Automated production lines", note: "" },
-    { value: "1–2 wks", label: "Sampling lead time", note: "" },
-    { value: "100", label: "Packaging MOQ (units)", note: "" },
-    { value: "Free", label: "Sample policy", note: "conditions apply" }
+    { value: "6", label: "Automated production lines", labelKey: "stats.lines", note: "" },
+    { value: "1–2 wks", label: "Sampling lead time", labelKey: "stats.sampling", note: "" },
+    { value: "100", label: "Packaging MOQ (units)", labelKey: "stats.packaging", note: "" },
+    { value: "Free", label: "Sample policy", labelKey: "stats.samplePolicy", note: "conditions apply", noteKey: "stats.conditionsApply" }
   ],
 
   /* ---------------- 7. 证书（T8 未交付前 flags.showCertificates=false） ---------------- */
