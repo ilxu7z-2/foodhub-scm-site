@@ -67,7 +67,7 @@ window.SITE_CONFIG = {
      事实底表：不做假图；素材未到位时宁缺毋滥。 */
   hero: {
     img: "assets/img/hero-main.webp",
-    alt: "Finished protein powder tub, adult milk powder can and stand-up pouch staged on an export pallet in a warehouse dispatch area, ready for shipment",
+    alt: "Production facility courtyard with factory buildings, loading entrance and landscaped grounds, ready for powder drink manufacturing",
     proof: [
       { k: "MOQ", vKey: "business.moqCans", suffix: " cans" },
       { k: "Lead time", vKey: "business.leadTimeDays", suffix: " days" },
